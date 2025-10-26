@@ -1,23 +1,44 @@
-import { Card, CardContent, Typography, Stack } from '@mui/material'
+import { useState } from 'react'
+import { Card, CardContent, Typography, Stack, Avatar, Button } from '@mui/material'
 
-function Ficha({ name, breed }) {
+function Ficha({ animal, atribute, imageUrl, imageSize, description }) {
+  // Contador de rascaditas
+  const [count, setCount] = useState(0)
+
   return (
-    <Card sx={{ width: '90%', maxWidth: 400, boxShadow: 3, borderRadius: 2, p: 2 }}>
+    <Card
+      sx={{
+        width: 280,
+        boxShadow: 3,
+        borderRadius: 3,
+        p: 2,
+        textAlign: 'center',
+      }}
+    >
       <CardContent>
         <Stack spacing={2} alignItems="center">
-          <Typography variant="h5" textAlign="center">
-            Ficha del Animal
+          <Typography variant="h6" sx={{ color: '#f57c00' }}>
+            {`Soy un ${animal} y soy ${atribute}`}
           </Typography>
-          {name || breed ? (
-            <>
-              <Typography variant="body1"><strong>Nombre:</strong> {name}</Typography>
-              <Typography variant="body1"><strong>Raza:</strong> {breed}</Typography>
-            </>
-          ) : (
-            <Typography variant="body2" color="text.secondary">
-              Aún no se ha registrado ningún animal.
-            </Typography>
-          )}
+
+          <Avatar
+            src={imageUrl}
+            alt={animal}
+            sx={{ width: imageSize, height: imageSize }}
+          />
+
+          <Typography variant="body1">{description}</Typography>
+
+          <Button
+            variant="contained"
+            sx={{
+              backgroundColor: '#f57c00',
+              '&:hover': { backgroundColor: '#ef6c00' },
+            }}
+            onClick={() => setCount(count + 1)}
+          >
+            {`Me has acariciado ${count} veces`}
+          </Button>
         </Stack>
       </CardContent>
     </Card>
@@ -25,3 +46,4 @@ function Ficha({ name, breed }) {
 }
 
 export default Ficha
+

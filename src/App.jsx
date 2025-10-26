@@ -1,53 +1,75 @@
-import { useState } from 'react'
-import { Stack, Typography, Avatar, Button } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import Ficha from './components/Ficha'
-import FormRegistro from './components/FormRegistro'
-import kira from './assets/kira.jpeg'
+
+// Importamos las imágenes desde la carpeta assets
+import catImg from './assets/cat-4189697_640.jpg'
+import dogImg from './assets/dog.jpg'
+import birdImg from './assets/bird.jpg'
+import turtleImg from './assets/turtle.jpg'
 
 function App() {
-  // Estado para los animales registrados
-  const [animales, setAnimales] = useState([])
-
-  // Estado para el contador de acariciadas
-  const [count, setCount] = useState(0)
-
-  // Función para agregar un nuevo animal a la lista
-  const handleRegister = (newAnimal) => {
-    setAnimales((prev) => [...prev, newAnimal])
-  }
+  const animals = [
+    {
+      id: 0,
+      animal: 'gato',
+      atribute: 'chiquitito',
+      imageUrl: catImg,
+      imageSize: 150,
+      description: 'Gatito',
+    },
+    {
+      id: 1,
+      animal: 'perro',
+      atribute: 'fiel',
+      imageUrl: dogImg,
+      imageSize: 150,
+      description: 'Perrito',
+    },
+    {
+      id: 2,
+      animal: 'loro',
+      atribute: 'hablador',
+      imageUrl: birdImg,
+      imageSize: 150,
+      description: 'Loro',
+    },
+    {
+      id: 3,
+      animal: 'tortuga',
+      atribute: 'lenta',
+      imageUrl: turtleImg,
+      imageSize: 150,
+      description: 'Tortuga',
+    },
+  ]
 
   return (
     <Stack
       direction="column"
-      spacing={4}
-      justifyContent="center"
       alignItems="center"
-      sx={{ minHeight: '100vh', backgroundColor: '#f5f5f5', p: 3 }}
+      spacing={4}
+      sx={{ minHeight: '100vh', backgroundColor: '#f5f5f5', p: 4 }}
     >
-      {/* Título */}
-      <Typography variant="h3" sx={{ color: '#333', textAlign: 'center' }}>
-        Soy un perrito feliz
+      <Typography variant="h4" sx={{ color: '#333', textAlign: 'center' }}>
+        🐾 Mis Animales Favoritos 🐾
       </Typography>
 
-      {/* Imagen de Kira */}
-      <Avatar alt="imagen de Kira" src={kira} sx={{ width: 150, height: 150 }} />
-
-      {/* Contador de acariciadas */}
-      <Button
-        variant="contained"
-        sx={{ mt: 2 }}
-        onClick={() => setCount((count) => count + 1)}
+      <Stack
+        direction="row"
+        spacing={3}
+        flexWrap="wrap"
+        justifyContent="center"
+        alignItems="center"
       >
-        Me has acariciado {count} veces
-      </Button>
-
-      {/* Formulario para registrar datos */}
-      <FormRegistro onRegister={handleRegister} />
-
-      {/* Lista de animales registrados (solo ficha, sin imagen) */}
-      <Stack spacing={2} sx={{ mt: 2, width: '100%', maxWidth: 400 }}>
-        {animales.map((animal, index) => (
-          <Ficha key={index} name={animal.name} breed={animal.breed} />
+        {animals.map((animal) => (
+          <Ficha
+            key={animal.id}
+            animal={animal.animal}
+            atribute={animal.atribute}
+            imageUrl={animal.imageUrl}
+            imageSize={animal.imageSize}
+            description={animal.description}
+          />
         ))}
       </Stack>
     </Stack>
